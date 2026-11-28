@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4tune – Production Tools</title>
+<meta name="description" content="4tune: Production Tools für Musiker und Tonmeister. TakeCounter, TakeCounter Cue und Baton für Pro Tools.">
+<!--
+  Markensite 4tune, zweisprachig (DE/EN) in einer Datei.
+  - Texte: <span class="de">…</span><span class="en">…</span> (bzw. <p class="de"> / <p class="en">).
+  - Hero: Variante A (Dirigentenfoto), Martin 2026-11-28. Variante B (rote „Take 12“) liegt in docs/hero-b-variante.txt.
+  - Portrait: Datei assets/portrait.jpg ablegen, dann erscheint es; ohne Datei bleibt der Bereich bündig ohne Bild.
+  - Alles in [eckigen Klammern] ist Platzhalter. Vor dem Start: website/deploy-prepare.sh läuft nur durch, wenn keine übrig sind.
+-->
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4tune – Production Tools">
+<meta property="og:description" content="Production Tools für Musiker und Tonmeister. TakeCounter, TakeCounter Cue und Baton für Pro Tools.">
+<meta property="og:url" content="https://klebahn.com/">
+<meta name="theme-color" content="#0e0f11">
+<link rel="canonical" href="https://klebahn.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f11'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e5544d'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0e0f11;
+    --ink-2: #16181b;
+    --ink-3: #1f2226;
+    --paper: #f3f1ec;
+    --text: #ecebe6;
+    --muted: #9a9b95;
+    --line: rgba(255,255,255,.12);
+    --blue: #8fb3d9;
+    --red: #e5544d;
+    --amber: #e8b04a;
+    --bg: var(--ink);
+    --bg-alt: var(--ink-2);
+    --fg: var(--text);
+    --fg-muted: var(--muted);
+    --rule: var(--line);
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: var(--paper);
+    --bg-alt: #e9e6df;
+    --fg: #1a1b1d;
+    --fg-muted: #66675f;
+    --rule: rgba(0,0,0,.12);
+  }
+
+  /* Sprachumschaltung */
+  html[data-lang="de"] .en, html[data-lang="en"] .de { display: none !important; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; }
+  h1, h2, h3 { margin: 0 0 .5em; line-height: 1.1; letter-spacing: -.015em; font-weight: 700; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  .eyebrow { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-muted); margin: 0 0 1.2rem; }
+  .script { font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive; font-weight: 400; letter-spacing: 0; }
+
+  /* Kopf */
+  .top { position: absolute; z-index: 5; inset: 0 0 auto 0; padding: 18px 0; color: #ecebe6; }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .logo { font-weight: 300; letter-spacing: .5em; text-decoration: none; font-size: 1.05rem; }
+  .ctl { display: flex; gap: 8px; align-items: center; }
+  .pill { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); color: inherit; border-radius: 999px; padding: 6px 14px; font: 600 .78rem/1 var(--sans); letter-spacing: .1em; cursor: pointer; text-decoration: none; }
+  .pill:hover { background: rgba(255,255,255,.16); }
+  .pill[aria-pressed="true"] { background: #ecebe6; color: #0e0f11; }
+
+  /* Hero */
+  .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; color: #ecebe6; background: #000; overflow: hidden; }
+  .hero .bg { position: absolute; inset: 0; background: url(assets/conductor.jpg) 65% center / cover no-repeat; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,0) 78%), linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 40%); }
+  @media (max-width: 760px) { .hero .shade { background: linear-gradient(0deg, rgba(0,0,0,.92) 25%, rgba(0,0,0,.35) 100%); } .hero .bg { background-position: 70% 20%; } }
+  .hero .content { position: relative; padding: 140px 16px 72px; }
+  .hero h1 { font-size: clamp(2.2rem, 6.2vw, 4.6rem); max-width: 14em; font-weight: 700; }
+  .hero .lead { font-size: clamp(1.05rem, 1.8vw, 1.3rem); max-width: 34em; color: #cfcfca; margin: 1.2rem 0 0; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; font-size: 1rem; cursor: pointer; font-family: var(--sans); }
+  .btn-main { background: #ecebe6; color: #0e0f11; }
+  .btn-main:hover { background: #fff; }
+  .btn-line { border-color: rgba(255,255,255,.4); color: #ecebe6; }
+  .btn-line:hover { background: rgba(255,255,255,.1); }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+
+  /* Abschnitte */
+  section { padding: clamp(64px, 10vw, 128px) 0; }
+  section.alt { background: var(--bg-alt); }
+  .manifesto p.big { font-family: var(--serif); font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.35; letter-spacing: -.01em; }
+  .triad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 48px 0 0; padding: 0; list-style: none; }
+  .triad li { border-top: 1px solid var(--rule); padding-top: 18px; }
+  .triad .no { color: var(--fg-muted); font-size: .8rem; letter-spacing: .15em; display: block; margin-bottom: 10px; }
+  .triad strong { display: block; font-size: 1.1rem; margin-bottom: .3em; }
+  .triad span.sub { color: var(--fg-muted); }
+  @media (max-width: 760px) { .triad { grid-template-columns: 1fr; } }
+
+  /* Werkzeuge */
+  .chapter { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .chapter.flip { grid-template-columns: 1.25fr 1fr; }
+  .chapter.flip .copy { order: 2; }
+  @media (max-width: 860px) { .chapter, .chapter.flip { grid-template-columns: 1fr; } .chapter.flip .copy { order: 0; } }
+  .chapter + .chapter { margin-top: clamp(72px, 10vw, 140px); }
+  .tag { display: inline-block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; color: var(--fg-muted); margin-bottom: 1rem; }
+  .copy h2 .script { font-size: 1.25em; }
+  .copy .claim { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--fg); margin-bottom: 1.2rem; }
+  .ticks { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .9rem; }
+  .ticks li { padding-left: 22px; position: relative; color: var(--fg-muted); }
+  .ticks li strong { color: var(--fg); font-weight: 600; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .65em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+
+  .stage { position: relative; border-radius: var(--radius); overflow: hidden; background: linear-gradient(135deg, #1a1c20, #0c0d0f); box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+  .stage .photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; }
+  .stage img.gui { position: relative; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+  .stage.tc .photo { background-image: url(assets/clapper.jpg); }
+  .stage.cue .photo { background-image: url(assets/touch.jpg); }
+  .stage.bat .photo { background-image: url(assets/conductor.jpg); background-position: 80% 40%; opacity: .5; }
+  .stage.bat img.gui { width: 90%; }
+  .stage.tc .photo, .stage.cue .photo { opacity: 1; }
+  .lt { display: none; }
+  html[data-theme="light"] img.dk { display: none; }
+  html[data-theme="light"] img.lt { display: block; }
+  html[data-theme="light"] .stage.tc { background: #f1efea; box-shadow: 0 30px 70px -30px rgba(0,0,0,.25); }
+  html[data-theme="light"] .stage.tc .photo { background-image: url(assets/clapper-light.jpg); }
+  .stage.tc .photo { background-position: left center; }
+  .stage.cue .photo { background-position: right center; }
+  .stage.cue img.main { position: absolute; width: 62%; left: 4%; bottom: 7%; }
+  .stage.tc img.big { position: absolute; width: 58%; right: 4%; bottom: 7%; }
+
+  /* Ausblick */
+  .soon { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+  @media (max-width: 760px) { .soon { grid-template-columns: 1fr; } }
+  .soon article { border: 1px solid var(--rule); border-radius: var(--radius); padding: 28px; }
+  .soon p { color: var(--fg-muted); margin-bottom: 0; }
+
+  /* Autor */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+  .about .portrait { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border-radius: var(--radius); background: var(--bg-alt); }
+  .about.no-portrait { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
+
+  /* Warteliste */
+  .join { text-align: center; }
+  .join form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px auto 0; max-width: 560px; }
+  .join input[type="email"] { flex: 1 1 260px; background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 14px 20px; color: var(--fg); font: inherit; }
+  .join .btn-main { background: var(--fg); color: var(--bg); }
+  .join .consent { width: 100%; text-align: left; font-size: .82rem; color: var(--fg-muted); display: flex; gap: 10px; align-items: flex-start; }
+  .join .consent input { margin-top: .3em; }
+
+  details { border-bottom: 1px solid var(--rule); padding: 18px 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--fg-muted); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--fg-muted); margin: 12px 0 0; }
+
+  footer { padding: 40px 0 60px; color: var(--fg-muted); font-size: .88rem; border-top: 1px solid var(--rule); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer a { margin-right: 18px; }
+
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">4tune</a>
+    <div class="ctl">
+      <button class="pill" id="lang-de" aria-pressed="true" type="button">DE</button>
+      <button class="pill" id="lang-en" aria-pressed="false" type="button">EN</button>
+      <button class="pill" id="theme" type="button" aria-label="Hell/Dunkel · Light/Dark">◐</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="bg"></div>
+  <div class="shade"></div>
+
+
+  <div class="wrap content">
+    <p class="eyebrow" style="color:#b9b9b3">
+      <span class="de">4tune · Production Tools für Musiker und Tonmeister</span>
+      <span class="en">4tune · Production tools for musicians and sound engineers</span>
+    </p>
+
+    <div class="hero-a">
+      <h1>
+        <span class="de">Damit am Mikrofon nur die Musik zählt.</span>
+        <span class="en">So that only the music matters at the microphone.</span>
+      </h1>
+      <p class="lead">
+        <span class="de">Vor dem Mikrofon entsteht, was zählt. Wir sorgen dafür, dass Umgebung, Abläufe und Technik dabei nicht im Weg stehen. Werkzeuge für Pro Tools, entwickelt von jemandem, der seit über 25 Jahren im Regieraum sitzt.</span>
+        <span class="en">What counts is created in front of the microphone. We make sure the environment, the workflow and the technology don't get in the way. Tools for Pro Tools, built by someone who has spent 25+ years in the control room.</span>
+      </p>
+    </div>
+
+
+    <div class="actions">
+      <a class="btn btn-main" href="#join"><span class="de">Auf die Warteliste</span><span class="en">Join the waitlist</span></a>
+      <a class="btn btn-line" href="#tools"><span class="de">Die Werkzeuge</span><span class="en">See the tools</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFEST -->
+<section class="manifesto" id="why">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="de">Haltung</span><span class="en">Why</span></p>
+    <p class="big">
+      <span class="de">Nach über 25 Jahren als Tonmeister und Aufnahmeleiter steht für mich fest: Gute Aufnahmen werden nicht allein durch die Wahl zwischen zwei sehr guten Mikrofonen oder den Glauben an diesen oder jenen EQ bestimmt. Natürlich passiert am Ende alles vor dem Mikrofon. Aber die Umgebung und die Werkzeuge drumherum entscheiden mit, was dort passiert.</span>
+      <span class="en">After 25+ years as a recording engineer and producer, one thing is clear to me: good recordings aren't determined by the choice between two very good microphones, or by faith in this or that EQ alone. Of course, in the end everything happens in front of the microphone. But the environment and the tools around it have a say in what happens there.</span>
+    </p>
+    <ul class="triad">
+      <li>
+        <span class="no">01</span>
+        <strong><span class="de">Ein gutes menschliches Miteinander</span><span class="en">Good human collaboration</span></strong>
+        <span class="sub"><span class="de">Und sorry: dafür gibt es keine Software.</span><span class="en">And sorry: there's no software for that.</span></span>
+      </li>
+      <li>
+        <span class="no">02</span>
+        <strong><span class="de">Eine ergonomische Arbeitsumgebung</span><span class="en">An ergonomic working environment</span></strong>
+        <span class="sub"><span class="de">Auch für den mechanischen Teil gibt es keine Software.</span><span class="en">No software for the mechanical part either.</span></span>
+      </li>
+      <li>
+        <span class="no">03</span>
+        <strong><span class="de">Arbeitsabläufe, klar und leicht zugänglich</span><span class="en">Workflows that are clear and easy to reach</span></strong>
+        <span class="sub"><span class="de">Dafür aber schon. Das ist 4tune.</span><span class="en">For that, there is. That's 4tune.</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WERKZEUGE -->
+<section class="alt" id="tools">
+  <div class="wrap">
+
+    <!-- TakeCounter -->
+    <div class="chapter" id="takecounter">
+      <div class="copy">
+        <span class="tag"><span class="de">In Entwicklung · Warteliste</span><span class="en">In development · waitlist</span></span>
+        <h2 class="script">TakeCounter</h2>
+        <p class="claim">
+          <span class="de">Es fängt damit an, dass alle vom Gleichen reden. Das erste Werkzeug: der Takezähler.</span>
+          <span class="en">It starts with everyone talking about the same thing. The first tool: the take counter.</span>
+        </p>
+        <ul class="ticks">
+          <li>
+            <span class="de"><strong>Synchron mit der DAW.</strong> Folgt der Nummerierung der Audiofiles und Playlists und zeigt sie für jeden groß und unmissverständlich an – auf Tablet, Desktop oder Laptop.</span>
+            <span class="en"><strong>In sync with the DAW.</strong> Follows the numbering of audio files and playlists and shows it big and unmistakable for everyone – on tablet, desktop or laptop.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Transkripte auf Wunsch.</strong> Kommentare der Musiker und des Recording-Teams, sauber den Take-Nummern zugeordnet – damit später nachvollziehbar bleibt, worum es eigentlich ging.</span>
+            <span class="en"><strong>Transcripts on request.</strong> Comments from the musicians and the recording team, neatly assigned to take numbers – so it's still clear later what it was all about.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="stage tc">
+        <div class="photo"></div>
+        <img class="gui big dk" src="assets/takecounter-rec.png" width="880" height="656" alt="TakeCounter Session: Aufnahme, Take 12 / Recording, take 12" loading="lazy">
+        <img class="gui big lt" src="assets/takecounter-light.png" width="880" height="656" alt="TakeCounter Session, heller Look: Overdub, Take 3 / light look: overdub, take 3" loading="lazy">      </div>
+    </div>
+
+    <!-- TakeCounter Cue -->
+    <div class="chapter flip" id="cue">
+      <div class="copy">
+        <span class="tag"><span class="de">In Entwicklung · Warteliste</span><span class="en">In development · waitlist</span></span>
+        <h2><span class="script">TakeCounter</span> Cue</h2>
+        <p class="claim">
+          <span class="de">Ein persönlicher Monitor-Mixer, der direkt Pro Tools steuert – ohne Umwege über externe Mischer.</span>
+          <span class="en">A personal monitor mixer that controls Pro Tools directly – no detour via external mixers.</span>
+        </p>
+        <ul class="ticks">
+          <li>
+            <span class="de"><strong>Frei konfigurierbar.</strong> Jeder Musiker sieht nur die Kanäle, die er braucht, in der Reihenfolge, die für ihn oder sie angenehm ist.</span>
+            <span class="en"><strong>Freely configurable.</strong> Each musician sees only the channels they need, in the order that feels right to them.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Die Farben aus Pro Tools.</strong> Im Regieraum erkennt jeder dieselbe Farbzuweisung und bekommt einen besseren Bezug zu Pro Tools und zu dem, was der Tonmeister sieht.</span>
+            <span class="en"><strong>The colours from Pro Tools.</strong> In the control room everyone recognises the same colour assignment and gets a better sense of Pro Tools and of what the engineer sees.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Mehr Musik, weniger Cue-Handling.</strong> Der Tonmeister konzentriert sich auf die Musik und die Qualität der Signale.</span>
+            <span class="en"><strong>More music, less cue handling.</strong> The engineer focuses on the music and the quality of the signals.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="stage cue">
+        <div class="photo"></div>
+        <img class="gui main" src="assets/ipad-rec.png" width="2360" height="1640" alt="TakeCounter Cue auf dem iPad, Kanalzüge in den Pro-Tools-Spurfarben / TakeCounter Cue on iPad, channel strips in Pro Tools track colours" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Baton -->
+    <div class="chapter" id="baton">
+      <div class="copy">
+        <span class="tag"><span class="de">In Entwicklung · Warteliste</span><span class="en">In development · waitlist</span></span>
+        <h2 class="script">Baton</h2>
+        <p class="claim">
+          <span class="de">Ein Click, der sich im Ritardando abschalten lässt – und irritationsfrei wieder einsteigt.</span>
+          <span class="en">A click you can switch off in a ritardando – and bring back without irritation.</span>
+        </p>
+        <ul class="ticks">
+          <li>
+            <span class="de"><strong>Sauberer Wiedereinstieg.</strong> Frei und klar startende „1“, auf Wunsch in neuem Tempo oder anderem Meter und mit gesprochenem Vorzähler.</span>
+            <span class="en"><strong>A clean restart.</strong> A freely and cleanly starting “1”, on request at a new tempo or a different meter, and with a spoken count-in.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Freie Pattern.</strong> Frei wählbare Click-Pattern, unabhängig von der Timeline – für Clicks, die musikalischer sind.</span>
+            <span class="en"><strong>Free patterns.</strong> Freely selectable click patterns, independent of the timeline – for clicks that feel more musical.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Auto-De-Bleed.</strong> Ein Gain, der das Überspringen des Clicks auf die Mikrofone in Ausklängen und leisen Passagen minimiert.</span>
+            <span class="en"><strong>Auto de-bleed.</strong> A gain that minimises click bleed into the microphones in decays and quiet passages.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Präzise herausgerechnet.</strong> Da der Click-Sound bitgenau bekannt ist, wird er im Nachhinein aus der Audiospur gerechnet, falls das Autogain nicht ganz greift – ohne Umweg über externe Denoiser.</span>
+            <span class="en"><strong>Calculated out, precisely.</strong> Because the click sound is known bit for bit, it can be removed from the audio track afterwards if the auto gain doesn't fully catch it – no detour via external denoisers.</span>
+          </li>
+          <li>
+            <span class="de"><strong>Tempi landen im Lineal.</strong> Spontan eingezählte und gestartete Tempi werden mit minimalem Aufwand in Tempo- und Meter-Ruler eingerechnet – für Programmings, tempoabhängige Delays und weitere Overdubs.</span>
+            <span class="en"><strong>Tempi land in the ruler.</strong> Spontaneously counted-in and started tempi are written into the tempo and meter rulers with minimal effort – for programming, tempo-based delays and further overdubs.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="stage bat">
+        <div class="photo"></div>
+        <img class="gui" src="assets/baton.png" width="1340" height="640" alt="Baton: Click-Plug-in in Pro Tools / Baton: click plug-in in Pro Tools" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AUSBLICK -->
+<section id="soon">
+  <div class="wrap">
+    <p class="eyebrow"><span class="de">In Planung</span><span class="en">Planned</span></p>
+    <h2><span class="de">Was als Nächstes kommt</span><span class="en">What comes next</span></h2>
+    <div class="soon">
+      <article>
+        <h3><span class="de">Ein Summierer, der Neuland betritt</span><span class="en">A summing mixer that enters new territory</span></h3>
+        <p>
+          <span class="de">Zurück zu bisher nicht realisierten Eigenschaften der viel geliebten Analogtechnik. Ein Ansatz, der über statische Kennlinien und detailverliebte Nachbauten von Vintage-Outboard hinausreicht.</span>
+          <span class="en">Back to properties of beloved analogue technology that have never been realised. An approach that goes beyond static curves and meticulous copies of vintage outboard.</span>
+        </p>
+      </article>
+      <article>
+        <h3 class="script" style="font-size:1.5rem">ListenBack</h3>
+        <p>
+          <span class="de">Der berühmte Listenback-Kompressor der klassischen SSL-Konsole, weitergedacht.</span>
+          <span class="en">The famous listen-back compressor of the classic SSL console, thought further.</span>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="about">
+      <img class="portrait" src="assets/portrait.jpg" alt="Martin Klebahn" onerror="this.closest('.about').classList.add('no-portrait');this.remove()">
+      <div>
+        <p class="eyebrow"><span class="de">Der Entwickler</span><span class="en">The developer</span></p>
+        <h2>Martin Klebahn</h2>
+        <p>
+          <span class="de">Tonmeister und Aufnahmeleiter, Wien. Jedes dieser Werkzeuge ist aus einer Situation im Regieraum entstanden, die mich selbst gebremst hat – und wird dort getestet, bevor es jemand anderes bekommt.</span>
+          <span class="en">Recording engineer and producer, Vienna. Every one of these tools grew out of a situation in the control room that slowed me down – and is tested there before anyone else gets it.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WARTELISTE -->
+<section class="join" id="join">
+  <div class="wrap narrow">
+    <h2><span class="de">Von Anfang an dabei sein.</span><span class="en">Be among the first.</span></h2>
+    <p style="color:var(--fg-muted)">
+      <span class="de">Trag dich ein, wenn du früh testen willst. Du bekommst eine Nachricht, wenn es etwas zum Ausprobieren gibt – nicht öfter.</span>
+      <span class="en">Sign up if you'd like to test early. You'll get a message when there's something to try – no more often than that.</span>
+    </p>
+    <form id="join-form" action="https://5c17bd0c.sibforms.com/serve/MUIFAB1jM_jIXaIKjfRSF4il01PoLvx6hzVOvtvx6WuGV7CoqIOqd9UAjwOQvsMREL9lbYAtzpC6CugtdUg-pQrUpEBH9JKF51vEUybzTdxdAoGEphri_aTNQc-3WmoYg6IvKoGQzlgRt7RM2SotzOtshI-XHuI-b--ZdJ6UIKsxgTK8aR9YPBNmM9i5B0zhud_wZcuko2cm6LG96Q==" method="post">
+      <input type="email" name="EMAIL" required placeholder="you@example.com" aria-label="E-Mail / Email" autocomplete="email">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="hidden" name="locale" value="de">
+      <input type="hidden" name="html_type" value="simple">
+      <input type="hidden" name="SOURCE" value="direkt">
+      <button class="btn btn-main" type="submit"><span class="de">Eintragen</span><span class="en">Sign up</span></button>
+      <label class="consent"><input type="checkbox" required>
+        <span><span class="de">Ich bin einverstanden, dass 4tune mir Neuigkeiten zu diesen Werkzeugen per E-Mail schickt. Ich kann das jederzeit widerrufen. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span><span class="en">I agree that 4tune may email me news about these tools. I can withdraw this at any time. More in the <a href="datenschutz.html?lang=en">privacy policy</a>.</span></span>
+      </label>
+      <p id="join-msg" role="status" aria-live="polite" style="width:100%;margin:0;font-size:.9rem;color:var(--fg-muted)"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap narrow">
+    <h2>FAQ</h2>
+    <details><summary><span class="de">Für welche Pro-Tools-Version?</span><span class="en">Which Pro Tools versions?</span></summary><p><span class="de">Die unterstützten Versionen stehen nach Abschluss der Tests hier.</span><span class="en">The supported versions will be listed here once testing is complete.</span></p></details>
+    <details><summary><span class="de">Gibt es ein Abo?</span><span class="en">Is there a subscription?</span></summary><p><span class="de">Nein. Die Konditionen nennen wir zum Start.</span><span class="en">No. We will announce the terms at launch.</span></p></details>
+    <details><summary><span class="de">Brauche ich zusätzliche Hardware?</span><span class="en">Do I need extra hardware?</span></summary><p><span class="de">Nein. TakeCounter und Cue laufen auf Tablet, Desktop oder Laptop im selben Netz.</span><span class="en">No. TakeCounter and Cue run on a tablet, desktop or laptop on the same network.</span></p></details>
+    <details><summary><span class="de">Was passiert mit den Aufnahmen und Kommentaren?</span><span class="en">What happens to recordings and comments?</span></summary><p><span class="de">Wo Daten verarbeitet werden, beschreiben wir hier genau, bevor es die Werkzeuge gibt. Bis dahin speichert die Warteliste nur deine E-Mail-Adresse.</span><span class="en">We will describe exactly where data is processed before the tools are released. Until then, the waiting list stores only your email address.</span></p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 4tune · Martin Klebahn · Wien</div>
+    <div>
+      <a href="mailto:musicproduction@klebahn.com"><span class="de">Kontakt</span><span class="en">Contact</span></a>
+      <a href="impressum.html"><span class="de">Impressum</span><span class="en">Imprint</span></a>
+      <a href="datenschutz.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, qs = new URLSearchParams(location.search);
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function setLang(l) {
+    root.setAttribute('data-lang', l); root.setAttribute('lang', l);
+    document.getElementById('lang-de').setAttribute('aria-pressed', l === 'de');
+    document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
+    store('lang', l);
+  }
+  var lang = qs.get('lang') || load('lang') || ((navigator.language || 'de').slice(0, 2) === 'de' ? 'de' : 'en');
+  setLang(lang === 'en' ? 'en' : 'de');
+  document.getElementById('lang-de').onclick = function () { setLang('de'); };
+  document.getElementById('lang-en').onclick = function () { setLang('en'); };
+
+
+
+  // Herkunft der Anmeldung: ?src=… (eigene Links) oder Verweis-Seite (nur Hostname), sonst "direkt". Keine Cookies, keine Speicherung im Browser.
+  function leadSource() {
+    var p = (qs.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+    if (p) return p;
+    try {
+      var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h && h !== location.hostname.replace(/^www\./, '')) return 'ref:' + h.slice(0, 60);
+    } catch (e) {}
+    return 'direkt';
+  }
+
+  var jf = document.getElementById('join-form');
+  if (jf && window.fetch && window.FormData) jf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var de = root.getAttribute('data-lang') === 'de', msg = document.getElementById('join-msg'), btn = jf.querySelector('button[type=submit]');
+    jf.elements['locale'].value = de ? 'de' : 'en';
+    jf.elements['SOURCE'].value = leadSource();
+    msg.textContent = de ? 'Einen Moment …' : 'One moment …'; btn.disabled = true;
+    fetch(jf.action + '?isAjax=1', { method: 'POST', body: new FormData(jf) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false; }); })
+      .then(function (ok) {
+        if (ok) { msg.textContent = de ? 'Fast geschafft: Wir haben dir eine E-Mail geschickt. Bitte bestätige darin deine Anmeldung.' : 'Almost done: we sent you an email. Please confirm your sign-up there.'; jf.reset(); }
+        else { msg.textContent = de ? 'Das hat nicht geklappt. Bitte prüfe die E-Mail-Adresse und versuche es erneut.' : 'That did not work. Please check the email address and try again.'; }
+        btn.disabled = false;
+      })
+      .catch(function () { msg.textContent = de ? 'Keine Verbindung. Bitte später erneut versuchen.' : 'No connection. Please try again later.'; btn.disabled = false; });
+  });
+
+  var saved = load('theme'); if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('theme').onclick = function () {
+    var dark = getComputedStyle(root).getPropertyValue('--bg').trim() === '#0e0f11';
+    var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next); store('theme', next);
+  };
+})();
+</script>
+</body>
+</html>
