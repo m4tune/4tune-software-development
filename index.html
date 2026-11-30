@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4tune – Production Tools</title>
-<meta name="description" content="4tune: Production Tools für Musiker und Tonmeister. TakeCounter, TakeCounter Cue und Baton für Pro Tools.">
+<title>4tune – Plug-ins für Pro Tools</title>
+<meta name="description" content="4tune: Plug-ins für Pro Tools. TakeCounter, TakeCounter Cue und Baton nehmen Technikern und Künstlern Handgriffe ab.">
 <!--
   Markensite 4tune, zweisprachig (DE/EN) in einer Datei.
   - Texte: <span class="de">…</span><span class="en">…</span> (bzw. <p class="de"> / <p class="en">).
@@ -14,8 +14,8 @@
 -->
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="4tune – Production Tools">
-<meta property="og:description" content="Production Tools für Musiker und Tonmeister. TakeCounter, TakeCounter Cue und Baton für Pro Tools.">
+<meta property="og:title" content="4tune – Plug-ins für Pro Tools">
+<meta property="og:description" content="Plug-ins für Pro Tools. TakeCounter, TakeCounter Cue und Baton nehmen Technikern und Künstlern Handgriffe ab.">
 <meta property="og:url" content="https://klebahn.com/">
 <meta name="theme-color" content="#0e0f11">
 <link rel="canonical" href="https://klebahn.com/">
@@ -89,6 +89,13 @@
   .btn-line { border-color: rgba(255,255,255,.4); color: #ecebe6; }
   .btn-line:hover { background: rgba(255,255,255,.1); }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+
+  /* Hero: Produktzeile auf Balken, Wellen aus dem 4tune-Logo */
+  .hero .eyebrow { font-size: clamp(1.25rem, 2.6vw, 2.1rem); font-weight: 700; letter-spacing: .01em; text-transform: none; color: #fff !important; margin: 0 0 1rem; line-height: 1.3; }
+  .hero .eyebrow span { background: #3c4a80; padding: .22em .6em; display: inline-block; }
+  .hero h1 { font-size: clamp(1.9rem, 5vw, 4.4rem); line-height: 1.15; max-width: none; }
+  .hero .waves { position: absolute; left: -6%; top: 40%; width: 78%; aspect-ratio: 538 / 259; transform: translateY(-50%); background: url(assets/waves.png) left center / contain no-repeat; opacity: .6; -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 88%); mask-image: linear-gradient(to bottom, #000 50%, transparent 88%); pointer-events: none; }
+  @media (max-width: 760px) { .hero .waves { width: 140%; top: 35%; opacity: .4; } }
 
   /* Abschnitte */
   section { padding: clamp(64px, 10vw, 128px) 0; }
@@ -184,22 +191,22 @@
 <section class="hero" style="padding:0">
   <div class="bg"></div>
   <div class="shade"></div>
-
+  <div class="waves"></div>
 
   <div class="wrap content">
     <p class="eyebrow" style="color:#b9b9b3">
-      <span class="de">4tune · Production Tools für Musiker und Tonmeister</span>
-      <span class="en">4tune · Production tools for musicians and sound engineers</span>
+      <span class="de">4tune · Plug-ins für Pro Tools</span>
+      <span class="en">4tune · Plug-ins for Pro Tools</span>
     </p>
 
     <div class="hero-a">
       <h1>
-        <span class="de">Schneller zum nächsten Take. Für alle im Studio.</span>
-        <span class="en">Faster to the next take. For everyone in the studio.</span>
+        <span class="de">Schneller zum nächsten Take.<br>Für alle im Studio.</span>
+        <span class="en">Faster to the next take.<br>For everyone in the studio.</span>
       </h1>
       <p class="lead">
-        <span class="de">Take-Nummer, Cue-Mix, Click und Tempo laufen mit, statt aufzuhalten, für Techniker und Künstler gleichermaßen. Werkzeuge für Pro Tools, entwickelt von jemandem, der seit über 25 Jahren im Regieraum sitzt.</span>
-        <span class="en">Take number, cue mix, click and tempo keep up instead of holding things up, for engineers and artists alike. Tools for Pro Tools, built by someone who has spent 25+ years in the control room.</span>
+        <span class="de">Drei Plug-ins für Pro Tools: ein Take-Zähler mit Display, ein Cue-Mix fürs iPad und ein Click, der den Take dirigiert. Sie nehmen Technikern und Künstlern Handgriffe ab. Entwickelt von jemandem, der seit über 25 Jahren im Regieraum sitzt.</span>
+        <span class="en">Three plug-ins for Pro Tools: a take counter with display, a cue mix for the iPad, and a click that conducts the take. They take the busywork off engineers and artists alike. Built by someone who has spent 25+ years in the control room.</span>
       </p>
     </div>
 
@@ -265,8 +272,8 @@
       </div>
       <div class="stage tc">
         <div class="photo"></div>
-        <img class="gui big dk" src="assets/takecounter-rec.png" width="880" height="656" alt="TakeCounter Session: Aufnahme, Take 12 / Recording, take 12" loading="lazy">
-        <img class="gui big lt" src="assets/takecounter-light.png" width="880" height="656" alt="TakeCounter Session, heller Look: Overdub, Take 3 / light look: overdub, take 3" loading="lazy">      </div>
+        <img class="gui big dk" src="assets/takecounter-rec-pt.png" width="880" height="776" alt="TakeCounter Session: Aufnahme, Take 12 / Recording, take 12" loading="lazy">
+        <img class="gui big lt" src="assets/takecounter-light-pt.png" width="880" height="776" alt="TakeCounter Session, heller Look: Overdub, Take 3 / light look: overdub, take 3" loading="lazy">      </div>
     </div>
 
     <!-- TakeCounter Cue -->
@@ -333,7 +340,7 @@
       </div>
       <div class="stage bat">
         <div class="photo"></div>
-        <img class="gui" src="assets/baton.png" width="1340" height="640" alt="Baton: Click-Plug-in in Pro Tools / Baton: click plug-in in Pro Tools" loading="lazy">
+        <img class="gui" src="assets/baton-pt.png" width="1340" height="760" alt="Baton: Click-Plug-in in Pro Tools / Baton: click plug-in in Pro Tools" loading="lazy">
       </div>
     </div>
 
